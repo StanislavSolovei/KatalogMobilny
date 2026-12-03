@@ -1,8 +1,9 @@
+using System.Collections.ObjectModel;
 namespace KatalogMobilny;
 
 public partial class ProduktListPage : ContentPage
 {
-	private List<Produkt> produkty = new List<Produkt>
+	private ObservableCollection<Produkt> produkty = new ObservableCollection<Produkt>
 	{
 		new Produkt("Procesor AMD Ryzen 5", 899, "Procesory", 4),
 		new Produkt("Karta Graficzna RTX 4060", 1649, "Karty graficzne", 0),
@@ -41,4 +42,17 @@ public partial class ProduktListPage : ContentPage
 	{
 		ProductCountLabel.Text = $"Produktów: {produkty.Count}";
 	}
+
+    private void RemoveProduct(object sender, EventArgs e)
+    {
+		if(ProductCollectionView.SelectedItem is Produkt selectedProduct)
+		{
+            produkty.Remove(selectedProduct);
+            RefreshCounter();
+        }
+		else
+		{
+			DisplayAlert("Usuń", "Najpierw wybierz produkt z listy", "OK");
+		}
+    }
 }
