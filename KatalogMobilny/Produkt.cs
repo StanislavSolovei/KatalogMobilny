@@ -41,7 +41,7 @@ namespace KatalogMobilny
             }
         }
         public int MinimalnyStan { get; set; }
-        public string Kategoria;
+        public string Kategoria { get; set; }
         public int Ilosc;
 
         public double WartoscMagazynu
