@@ -55,4 +55,12 @@ public partial class ProduktListPage : ContentPage
 			DisplayAlert("Usuń", "Najpierw wybierz produkt z listy", "OK");
 		}
     }
+
+    private void EditProduct(object sender, EventArgs e)
+    {
+		if (ProductCollectionView.SelectedItem is Produkt selectedProduct)
+		{
+			selectedProduct.Cena += 10;
+		}
+    }
 }

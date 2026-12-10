@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text;
 
 namespace KatalogMobilny
 {
-    internal class Produkt
+    internal class Produkt : INotifyPropertyChanged
     {
         private string _nazwa;
         public string Nazwa
@@ -37,6 +38,7 @@ namespace KatalogMobilny
                 else
                 {
                     _cena = value;
+                    OnPropertyChanged(nameof(Cena));
                 }
             }
         }
@@ -47,6 +49,11 @@ namespace KatalogMobilny
         public double WartoscMagazynu
         {
             get { return _cena * Ilosc; }
+        }
+        public event PropertyChangedEventHandler? PropertyChanged;
+        private void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
         public Produkt(string nazwa, double cena, string kategoria, int ilosc)
         {
