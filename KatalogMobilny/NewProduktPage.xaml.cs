@@ -108,4 +108,9 @@ public partial class NewProduktPage : ContentPage
 		}
 		EtykietaWartosc.Text = $"Wartość produktu: {cena * ilosc}";
 	}
+
+    private async void AnulujClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(ProduktListPage));
+    }
 }
