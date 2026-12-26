@@ -9,7 +9,7 @@ public partial class NewProduktPage : ContentPage
 		InitializeComponent();
 	}
 
-    private void NowyProdukt_Clicked(object sender, EventArgs e)
+    private async void NowyProdukt_Clicked(object sender, EventArgs e)
     {
         //licznik++;
         //int liczbaZnakow = NazwaEntry.Text.Length;
@@ -46,7 +46,13 @@ public partial class NewProduktPage : ContentPage
 			EtykietaWyniku.Text = "Nie wybrano kategorii!";
 			return;
 		}
-		EtykietaWyniku.Text = $"Produkt: {nazwa}, cena: {cena}, ilość: {ilosc}, kategoria: {KategoriaPicker.SelectedItem}, wartość: {wartosc} zł";
+
+        Produkt nowy = new Produkt(nazwa, cena, KategoriaPicker.SelectedItem.ToString(), ilosc);
+
+        await DisplayAlertAsync("Produkt gotowy",
+            $"{nowy.Nazwa}, {nowy.Cena:F2} zł, {nowy.Ilosc} szt.", "OK");
+
+        await Shell.Current.GoToAsync("..");
     }
 
     private void NazwaEntry_TextChanged(object sender, TextChangedEventArgs e)
@@ -111,6 +117,6 @@ public partial class NewProduktPage : ContentPage
 
     private async void AnulujClicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(ProduktListPage));
+        await Shell.Current.GoToAsync("..");
     }
 }

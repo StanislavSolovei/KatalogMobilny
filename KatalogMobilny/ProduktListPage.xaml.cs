@@ -68,4 +68,12 @@ public partial class ProduktListPage : ContentPage
     {
 		await Shell.Current.GoToAsync(nameof(NewProduktPage));
     }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        // po powrocie nie zostawiamy starego zaznaczenia
+        ProductCollectionView.SelectedItem = null;
+        RefreshCounter();
+    }
 }
